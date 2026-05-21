@@ -111,7 +111,7 @@ def validate_skill_file(path: Path) -> list[str]:
 
 
 def main() -> int:
-    skills_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("skills")
+    skills_dir = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path("skills").resolve()
 
     if not skills_dir.exists():
         print(f"ERROR: Skills directory not found: {skills_dir}")
@@ -127,7 +127,10 @@ def main() -> int:
 
     exit_code = 0
     for skill_path in skill_files:
-        rel_path = skill_path.relative_to(Path.cwd())
+        try:
+            rel_path = skill_path.relative_to(Path.cwd())
+        except ValueError:
+            rel_path = skill_path
         errors = validate_skill_file(skill_path)
 
         if errors:
