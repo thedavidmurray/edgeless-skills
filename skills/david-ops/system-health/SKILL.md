@@ -4,7 +4,6 @@ version: 1.0.3
 description: "USE THIS SKILL whenever checking service status, monitoring infrastructure health, or the user mentions 'health check', 'is X running', 'system status', 'service down', or 'alert'. ALWAYS use for monitoring Mastra, Hermes gateway, Pamela trading bot, disk space, and memory usage. Contains health check scripts, cron integration, Telegram alerting setup, expected state definitions for all Paperclip services, and mass agent recovery procedures."
 updated: 2026-05-14
 created: 2026-04-04
-updated: 2026-05-01
 metadata:
   hermes:
     tags: [health, monitoring, system, alert, telegram]
