@@ -1,0 +1,53 @@
+name: Skill Validation CI
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'skills/**'
+      - 'scripts/validate.py'
+      - '.github/workflows/ci.yml'
+  pull_request:
+    branches: [main, master]
+    paths:
+      - 'skills/**'
+      - 'scripts/validate.py'
+      - '.github/workflows/ci.yml'
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install pyyaml
+
+      - name: Run skill validator
+        run: python scripts/validate.py
+
+      - name: Check for orphaned skill directories
+        run: |
+          echo "Checking for directories without SKILL.md..."
+          orphans=$(find skills -type d -not -path 'skills' | while read -r dir; do
+            if [ ! -f "$dir/SKILL.md" ] && [ -z "$(find "$dir" -name 'SKILL.md' -maxdepth 1 2>/dev/null)" ]; then
+              # Only flag leaf directories that have no SKILL.md anywhere inside
+              if [ -z "$(find "$dir" -name 'SKILL.md')" ]; then
+                echo "$dir"
+              fi
+            fi
+          done)
+          if [ -n "$orphans" ]; then
+            echo "WARNING: The following directories have no SKILL.md:"
+            echo "$orphans"
+            # Not failing the build for orphans, just warning
+          else
+            echo "No orphaned directories found."
+          fi
