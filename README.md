@@ -110,6 +110,7 @@ Every `SKILL.md` must satisfy the following. CI will reject anything that fails.
 | `system-health` | `david-ops` | Infrastructure health checks and alerting |
 | `telegram-ops-alerting` | `david-ops` | Telegram alert formatting and rate limiting |
 | `hermes-agent` | `autonomous-ai-agents` | Complete Hermes Agent CLI and configuration guide |
+| `soul-extraction` | `research` | Build a SOUL.md persona/voice profile from public social profiles |
 
 ## License
 
